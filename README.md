@@ -1,6 +1,13 @@
 # icart_mini_ros2
 
-[i-Cart mini](https://t-frog.com/products/icart_mini/) を **Ubuntu 24.04 + ROS 2 Jazzy** で動かすためのパッケージ群です。
+[i-Cart mini](https://t-frog.com/products/icart_mini/) を **Ubuntu 24.04 + ROS 2 Jazzy**(推奨)または **Ubuntu 22.04 + ROS 2 Humble** で動かすためのパッケージ群です。
+
+| Ubuntu | ROS 2 | サポート期限 | |
+|---|---|---|---|
+| 24.04 | Jazzy | 2029-05 | 推奨 |
+| 22.04 | Humble | 2027-05 | 既存 PC 向け。期限が近いので 24.04 への移行を推奨 |
+
+`setup.sh` が OS を見て自動で選びます。どちらも CI でビルドとシミュレーションテストを確認しています。
 新しい PC でも `setup.sh` 1 本で同じ環境を再現できることを目標にしています。
 
 ## 対応ハードウェア(実機で確認した構成)
@@ -26,7 +33,7 @@ URG-04LX は USB バスパワーでは動かないので、別途 5V 電源が�
 
 > **初めての人へ: [実機テスト手順書 (docs/TESTING.md)](docs/TESTING.md)** をコピペしながら進めてください。
 
-## セットアップ(Ubuntu 24.04)
+## セットアップ(Ubuntu 24.04 / 22.04)
 
 ```bash
 mkdir -p ~/icart_ws/src && cd ~/icart_ws/src
@@ -34,7 +41,7 @@ git clone https://github.com/Iruazu/icart_mini_ros2.git
 ./icart_mini_ros2/setup.sh
 ```
 
-`setup.sh` がやること: ROS 2 Jazzy インストール → colcon / rosdep / vcstool → YP-Spur 取得 → rosdep → udev ルール + `dialout` 追加 → `colcon build` → `~/.bashrc` に source 追記。
+`setup.sh` がやること: ROS 2 (Jazzy / Humble) インストール → colcon / rosdep / vcstool → YP-Spur 取得 → rosdep → udev ルール + `dialout` 追加 → `colcon build` → `~/.bashrc` に source 追記。
 何度実行しても安全です(済んでいる手順はスキップ)。初回は再ログインしてください(`dialout` 反映のため)。
 
 ## 使い方

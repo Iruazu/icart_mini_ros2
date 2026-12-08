@@ -66,12 +66,16 @@ echo "i-Cart mini hardware test  $(date '+%F %T')  host=$(hostname)"
 step "1. 環境"
 . /etc/os-release
 info "OS: ${PRETTY_NAME}   kernel: $(uname -r)"
-[ "${VERSION_ID}" = "24.04" ] && ok "Ubuntu 24.04" || ng "Ubuntu 24.04 ではありません (${VERSION_ID})"
-if [ -f /opt/ros/jazzy/setup.bash ] && [ -f "$WS_DIR/install/setup.bash" ]; then
-  set +u; . /opt/ros/jazzy/setup.bash; . "$WS_DIR/install/setup.bash"; set -u
-  ok "ROS 2 Jazzy とワークスペース ($WS_DIR)"
+case "${VERSION_ID}" in
+  24.04) DISTRO=jazzy;  ok "Ubuntu 24.04 (ROS 2 Jazzy)" ;;
+  22.04) DISTRO=humble; ok "Ubuntu 22.04 (ROS 2 Humble, サポートは 2027-05 まで)" ;;
+  *) DISTRO=""; ng "未対応の OS です (${VERSION_ID})。Ubuntu 24.04 / 22.04 が必要"; finish ;;
+esac
+if [ -f "/opt/ros/${DISTRO}/setup.bash" ] && [ -f "$WS_DIR/install/setup.bash" ]; then
+  set +u; . "/opt/ros/${DISTRO}/setup.bash"; . "$WS_DIR/install/setup.bash"; set -u
+  ok "ROS 2 ${DISTRO} とワークスペース ($WS_DIR)"
 else
-  ng "ROS 2 Jazzy またはビルド済みワークスペースがありません → setup.sh を実行してください"
+  ng "ROS 2 ${DISTRO} またはビルド済みワークスペースがありません → setup.sh を実行してください"
   finish
 fi
 command -v ypspur-coordinator >/dev/null && ok "ypspur-coordinator: $(command -v ypspur-coordinator)" \

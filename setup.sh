@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# i-Cart mini ROS 2 (Jazzy) environment setup for Ubuntu 24.04.
+# i-Cart mini ROS 2 environment setup.
+#   Ubuntu 24.04 -> ROS 2 Jazzy (推奨, 2029-05 まで)
+#   Ubuntu 22.04 -> ROS 2 Humble (2027-05 まで)
 #
 #   mkdir -p ~/icart_ws/src && cd ~/icart_ws/src
 #   git clone https://github.com/Iruazu/icart_mini_ros2.git
@@ -10,7 +12,6 @@
 #   --no-desktop  ros-jazzy-desktop ではなく ros-base を入れる(RViz なし)
 set -euo pipefail
 
-ROS_DISTRO=jazzy
 INSTALL_UDEV=1
 ROS_META=desktop
 for a in "$@"; do
@@ -31,9 +32,13 @@ if [ "$(basename "$SRC_DIR")" != "src" ]; then
   exit 1
 fi
 . /etc/os-release
-if [ "${VERSION_ID}" != "24.04" ]; then
-  echo "警告: Ubuntu 24.04 以外 (${PRETTY_NAME}) です。ROS 2 Jazzy は 24.04 向けです。" >&2
-fi
+case "${VERSION_ID}" in
+  24.04) ROS_DISTRO=jazzy ;;
+  22.04) ROS_DISTRO=humble
+         echo "注意: Ubuntu 22.04 なので ROS 2 Humble を使います(サポートは 2027-05 まで)。" >&2 ;;
+  *) echo "未対応の OS です: ${PRETTY_NAME}(Ubuntu 24.04 または 22.04 が必要)" >&2; exit 1 ;;
+esac
+log "Ubuntu ${VERSION_ID} → ROS 2 ${ROS_DISTRO}"
 
 SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
 
