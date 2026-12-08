@@ -10,7 +10,7 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, ExecuteProcess, TimerAction
-from launch.conditions import IfCondition
+from launch.conditions import IfCondition, UnlessCondition
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
@@ -24,6 +24,8 @@ def generate_launch_description():
         DeclareLaunchArgument('ypspur_param',
                               default_value=os.path.join(share, 'config', 'icart-mini.param'),
                               description='YP-Spur robot parameter file'),
+        DeclareLaunchArgument('ypspur_sim', default_value='false',
+                              description='true: run ypspur-coordinator without device (no robot)'),
         DeclareLaunchArgument('use_lidar', default_value='true'),
         DeclareLaunchArgument('urg_port', default_value='/dev/urg',
                               description='Hokuyo URG serial device'),
@@ -39,6 +41,15 @@ def generate_launch_description():
              '--reconnect'],
         name='ypspur_coordinator',
         output='screen',
+        condition=UnlessCondition(LaunchConfiguration('ypspur_sim')),
+    )
+    coordinator_sim = ExecuteProcess(
+        cmd=['ypspur-coordinator',
+             '-p', LaunchConfiguration('ypspur_param'),
+             '--without-device'],
+        name='ypspur_coordinator',
+        output='screen',
+        condition=IfCondition(LaunchConfiguration('ypspur_sim')),
     )
 
     # coordinator の起動を少し待ってから接続する(接続できなければノード側でも再試行する)
@@ -68,4 +79,4 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration('use_lidar')),
     )
 
-    return LaunchDescription(args + [coordinator, driver, lidar, laser_tf])
+    return LaunchDescription(args + [coordinator, coordinator_sim, driver, lidar, laser_tf])

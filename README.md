@@ -24,6 +24,8 @@ URG-04LX は USB バスパワーでは動かないので、別途 5V 電源が�
 
 `urg_node` などは apt のバイナリ (`ros-jazzy-urg-node`) を rosdep で入れます。
 
+> **初めての人へ: [実機テスト手順書 (docs/TESTING.md)](docs/TESTING.md)** をコピペしながら進めてください。
+
 ## セットアップ(Ubuntu 24.04)
 
 ```bash
@@ -59,6 +61,9 @@ launch 引数:
 | `use_lidar` | `true` | LiDAR を起動するか |
 | `urg_port` | `/dev/urg` | LiDAR のデバイス |
 | `laser_x`, `laser_z` | `0.0`, `0.2` | LiDAR 取り付け位置 [m](**要実測**) |
+| `ypspur_sim` | `false` | `true` でロボットなし (`ypspur-coordinator --without-device`) |
+
+自動テスト: `scripts/hw_test.sh`(環境・デバイス・トピック・低速走行を確認し、結果を `~/icart_hw_test_*.txt` に保存)
 
 ### 安全装置
 

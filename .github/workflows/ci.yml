@@ -27,3 +27,8 @@ jobs:
           ros2 pkg executables icart_mini_driver
           which ypspur-coordinator
           ros2 launch icart_mini_bringup bringup.launch.py --show-args
+      - name: hw_test.sh in simulation (no robot)
+        shell: bash
+        run: |
+          export USER=root HOME=/root
+          ./ws/src/icart_mini_ros2/scripts/hw_test.sh --sim --no-lidar --yes
