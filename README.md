@@ -85,6 +85,11 @@ usbipd bind --busid <BUSID>     # 初回のみ
 usbipd attach --wsl --busid <BUSID>
 ```
 
+> **注意: T-frog モータドライバ (rev.5, `03eb:6119`) は WSL では使えません。**
+> `usbipd attach` の途中でデバイスが PC から切断され、コマンドが終わらなくなります(`--auto-attach` でも同じ)。
+> LiDAR (URG-04LX) は WSL でも問題なく動きます。走行系のテストは Ubuntu を直接起動した PC で行ってください。
+> 止まった場合は PowerShell ウィンドウを閉じ、USB を挿し直してください。Windows 側で COM ポートとして使い直すには `usbipd unbind --busid <BUSID>` を実行します。
+
 ## トラブルシューティング
 
 - `Cannot connect to ypspur-coordinator`: coordinator のログを確認。`/dev/ypspur` が無ければ `ls -l /dev/ttyACM*` と udev ルールを確認。
