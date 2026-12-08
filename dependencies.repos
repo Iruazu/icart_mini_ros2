@@ -1,0 +1,7 @@
+# Source dependencies not available as Jazzy binaries.
+# vcs import src < src/icart_mini_ros2/dependencies.repos
+repositories:
+  external/yp-spur:
+    type: git
+    url: https://github.com/openspur/yp-spur.git
+    version: 1.23.4

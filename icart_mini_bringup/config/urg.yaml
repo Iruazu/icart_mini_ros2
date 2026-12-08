@@ -1,0 +1,13 @@
+# Hokuyo URG-04LX (Classic-URG, SCIP2.0, USB)
+urg_node:
+  ros__parameters:
+    ip_address: ""            # 空 = シリアル(USB)接続
+    serial_port: /dev/urg     # launch 引数 urg_port で上書き可
+    serial_baud: 115200
+    laser_frame_id: laser
+    angle_min: -2.0944        # -120 deg
+    angle_max: 2.0944         # +120 deg
+    publish_intensity: false  # URG-04LX は強度非対応
+    publish_multiecho: false
+    calibrate_time: false
+    error_limit: 4

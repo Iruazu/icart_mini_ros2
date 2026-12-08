@@ -1,0 +1,13 @@
+icart_mini_driver:
+  ros__parameters:
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    publish_tf: true
+    loop_hz: 50.0
+    # cmd_vel がこの秒数来なければ停止する(安全装置)。0 で無効。
+    cmd_vel_timeout: 0.5
+    # 実習向けに控えめな上限。ハード上限は icart-mini.param の MAX_VEL / MAX_W。
+    max_linear_vel: 0.5     # [m/s]
+    max_angular_vel: 1.5    # [rad/s]
+    linear_accel: 1.0       # [m/s^2]
+    angular_accel: 2.0      # [rad/s^2]

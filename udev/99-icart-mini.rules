@@ -1,0 +1,9 @@
+# i-Cart mini USB devices -> fixed names
+# Install: sudo cp 99-icart-mini.rules /etc/udev/rules.d/ && sudo udevadm control --reload-rules && sudo udevadm trigger
+# ID_MM_DEVICE_IGNORE: ModemManager が ttyACM を掴んで通信を壊すのを防ぐ
+
+# T-frog Motor Driver (TF-2MD3 rev.5) -> /dev/ypspur
+SUBSYSTEM=="tty", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="6119", SYMLINK+="ypspur", MODE="0666", ENV{ID_MM_DEVICE_IGNORE}="1"
+
+# Hokuyo URG (URG-04LX etc., USB) -> /dev/urg
+SUBSYSTEM=="tty", ATTRS{idVendor}=="15d1", ATTRS{idProduct}=="0000", SYMLINK+="urg", MODE="0666", ENV{ID_MM_DEVICE_IGNORE}="1"
